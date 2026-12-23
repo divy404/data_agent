@@ -224,10 +224,10 @@ sql_analyst = sql_agent_graph.compile()
 
 if __name__ == "__main__":
     # Optional
-    from IPython.display import display, Image
-    img = Image(sql_analyst.get_graph().draw_mermaid_png())
-    with open("sql_analyst_graph.png", "wb") as f:
-        f.write(img.data)
+    # from IPython.display import Image
+    # img = Image(sql_analyst.get_graph().draw_mermaid_png())
+    # with open("sql_analyst_graph.png", "wb") as f:
+    #     f.write(img.data)
 
     input_schema = {
             "messages": [],

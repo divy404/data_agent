@@ -21,3 +21,5 @@ class JudgeSchema(BaseModel):
     comments : str = Field(..., description="Additional Comments or feedback from the judge about the generated SQL query")
     
     
+class EtlAgentSchema(BaseModel):
+    messages : Annotated[list,add] = Field(..., description="List of messages to be processed by the etl agent")
