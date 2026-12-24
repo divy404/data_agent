@@ -71,7 +71,16 @@ def generate_sql(state: AgentSchema) -> dict:
 
     llm = pick_llm("medium")  # Pick the appropriate LLM based on the level of the question
 
-    generated_sql_query = llm.invoke(prompt).text  # Generate the SQL query using the LLM
+    generated_sql_query = llm.invoke(prompt).text.strip()  # Generate the SQL query using the LLM
+    if generated_sql_query.startswith("```"):
+        generated_sql_query = generated_sql_query.removeprefix("```").strip()
+        if (
+            generated_sql_query.lower().startswith("sql")
+            and generated_sql_query[3:4].isspace()
+        ):
+            generated_sql_query = generated_sql_query[3:].strip()
+        if generated_sql_query.endswith("```"):
+            generated_sql_query = generated_sql_query.removesuffix("```").strip()
 
     return {"generated_sql_query": generated_sql_query}
     
