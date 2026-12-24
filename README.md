@@ -1,4 +1,4 @@
-# Ola Data Agent
+# Data Agent
 
 A multi-agent data assistant built with **LangGraph**, **LangChain**, **Google Gemini**, and **PostgreSQL** (running in Docker).
 
